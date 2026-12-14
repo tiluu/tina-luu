@@ -159,3 +159,18 @@ a{color:var(--accent)} a:hover{color:var(--accent-hover)}
   .marquee-track{animation:none}
   .card,.offer,.btn{transition:none}
 }
+
+/* Booking popup */
+.booking{width:min(960px,calc(100vw - 32px));height:min(820px,calc(100vh - 32px));padding:0;border:0;border-radius:var(--radius);background:var(--paper);color:var(--ink);overflow:hidden;box-shadow:0 24px 64px rgba(42,20,24,.28)}
+.booking[open]{display:flex;flex-direction:column}
+.booking::backdrop{background:rgba(42,20,24,.55)}
+.booking-bar{display:flex;align-items:center;gap:16px;padding:12px 12px 12px 24px;border-bottom:1px solid var(--line)}
+.booking-title{font-family:var(--display);font-weight:700;font-size:22px;flex:1}
+.booking-new{font-size:14px;font-weight:600}
+.booking-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:var(--radius);background:transparent;color:var(--ink);cursor:pointer}
+.booking-close:hover{background:var(--surface)}
+.booking-frame{flex:1;width:100%;border:0;background:#fff}
+@media (max-width:640px){
+  .booking{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0}
+  .booking-new{display:none}
+}

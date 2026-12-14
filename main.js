@@ -1,3 +1,19 @@
+// Booking popup: every "Book a call" opens the calendar in a dialog
+(function(){
+  var dlg=document.getElementById('booking');
+  if(!dlg || typeof dlg.showModal!=='function') return; // no dialog support: links work as before
+  var frame=dlg.querySelector('.booking-frame');
+  document.querySelectorAll('[data-book]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      if(!frame.src) frame.src=frame.dataset.src;
+      dlg.showModal();
+    });
+  });
+  dlg.querySelector('[data-close]').addEventListener('click',function(){ dlg.close(); });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); }); // click outside closes
+})();
+
 (function(){
   var root=document.documentElement;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
