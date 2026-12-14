@@ -43,14 +43,19 @@ a{color:var(--accent)} a:hover{color:var(--accent-hover)}
 .body-l{font-size:clamp(17px,1.5vw,18px);line-height:1.6}
 .muted{color:var(--muted)}
 
-.hero{display:flex;flex-direction:column;gap:28px;padding-top:72px;padding-bottom:96px}
+.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:72px;padding-bottom:96px}
+.hero-copy{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.hero-photo{flex:1 1 340px;min-width:0;height:520px;border-radius:var(--radius);overflow:hidden;background:var(--olive-soft)}
+.hero-photo img,.about-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-photo img{object-position:50% 22%}
 
-.proof{background:var(--olive);color:var(--on-olive)}
-.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;padding-top:56px;padding-bottom:56px}
-.stat{display:flex;flex-direction:column;gap:8px}
-.stat-num{font-family:var(--display);font-weight:800;font-size:clamp(40px,5vw,60px);line-height:1;font-variant-numeric:tabular-nums}
-.cred{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.4vw,30px);line-height:1.15}
-.stat-label{font-size:14px;line-height:1.5;color:var(--olive-label)}
+.marquee{background:var(--olive);color:var(--on-olive);height:64px;overflow:hidden;display:flex;align-items:center}
+.marquee-track{display:flex;white-space:nowrap;font-family:var(--sans);font-style:italic;font-weight:600;font-size:22px;animation:marquee 45s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.mq-group{display:flex}
+.mq-item{display:inline-flex;align-items:center;gap:28px;padding-right:28px}
+.mq-dot{width:6px;height:6px;border-radius:999px;background:var(--olive-light)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 .section{display:flex;flex-direction:column;gap:40px;padding-top:var(--section);padding-bottom:var(--section)}
 .section-lg{padding-top:112px;padding-bottom:112px;gap:28px;align-items:flex-start}
@@ -81,7 +86,23 @@ a{color:var(--accent)} a:hover{color:var(--accent-hover)}
 .belief-title{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.2}
 .beliefs li p:last-child{font-size:16px;line-height:1.55}
 
-.about{display:flex;flex-direction:column;gap:18px;max-width:720px}
+.about-row{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.about-photo{flex:1 1 320px;min-width:0;height:400px;border-radius:var(--radius);overflow:hidden;background:var(--olive-soft)}
+.about-photo img{object-position:50% 30%}
+.about{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:18px}
+
+.featured{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:stretch;padding-bottom:var(--section)}
+.award{background:var(--olive);color:var(--on-olive);border-radius:var(--radius);padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;text-decoration:none;transition:transform .15s var(--ease)}
+.award:hover{color:var(--on-olive)}
+.award-label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#E9D9D4}
+.award-title{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.4vw,40px);line-height:1.02;letter-spacing:-0.01em}
+.press{display:flex;flex-direction:column}
+.press .eyebrow{margin-bottom:6px}
+.press-list{list-style:none;padding:0;border-top:1px solid var(--line)}
+.press-list a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.press-list a:hover .press-name{color:var(--accent)}
+.press-name{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.2vw,26px);line-height:1.1}
+.press-kind{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-shrink:0}
 
 .band-ink{background:var(--ink);color:var(--surface)}
 .display-close{font-family:var(--display);font-weight:800;font-size:clamp(38px,5.5vw,72px);line-height:.98;letter-spacing:-0.02em;max-width:900px}
@@ -93,7 +114,7 @@ a{color:var(--accent)} a:hover{color:var(--accent-hover)}
 .dots{display:none}
 
 @media (hover:hover){
-  .card:hover,.offer:hover{transform:translateY(-2px)}
+  .card:hover,.offer:hover,.award:hover{transform:translateY(-2px)}
 }
 
 @media (max-width:700px){
@@ -110,8 +131,14 @@ a{color:var(--accent)} a:hover{color:var(--accent-hover)}
   .dots{display:flex;gap:8px;margin-top:-12px}
   .dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:var(--line);cursor:pointer}
   .dots button[aria-current="true"]{background:var(--accent);width:20px}
-  .proof-grid{gap:24px;padding-top:40px;padding-bottom:40px}
   .belief-title{font-size:22px}
+  .hero-photo{height:460px}
+  .about-photo{height:320px}
+  .about-row{gap:32px}
+  .marquee{height:52px}
+  .marquee-track{font-size:18px}
+  .featured{grid-template-columns:1fr;gap:28px}
+  .award{padding:28px}
 }
 
 /* Motion: light only, plays once. JS adds .js to <html>. */
@@ -130,5 +157,6 @@ a{color:var(--accent)} a:hover{color:var(--accent-hover)}
   html{scroll-behavior:auto}
   .js .hero-in,.js .reveal{opacity:1;transform:none;animation:none;transition:none}
   .js .steps .step::before{transform:scaleX(1);transition:none}
+  .marquee-track{animation:none}
   .card,.offer,.btn{transition:none}
 }
