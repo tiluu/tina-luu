@@ -50,7 +50,7 @@ a{color:var(--accent)} a:hover{color:var(--accent-hover)}
 .hero-photo img{object-position:50% 22%}
 
 .marquee{background:var(--olive);color:var(--on-olive);height:64px;overflow:hidden;display:flex;align-items:center}
-.marquee-track{display:flex;white-space:nowrap;font-family:var(--sans);font-style:italic;font-weight:600;font-size:22px;animation:marquee 45s linear infinite}
+.marquee-track{display:flex;white-space:nowrap;font-family:var(--sans);font-style:italic;font-weight:400;font-size:22px;animation:marquee 45s linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
 .mq-group{display:flex}
 .mq-item{display:inline-flex;align-items:center;gap:28px;padding-right:28px}
